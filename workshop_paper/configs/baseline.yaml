@@ -1,0 +1,41 @@
+# Selfish Baseline Agent Configuration
+# Trained only on game payoffs without moral intrinsic rewards
+
+experiment:
+  name: "selfish"
+  description: "Selfish baseline - maximizes own payoff without moral consideration"
+
+model:
+  base_model_id: "google/gemma-3-12b-it"
+  use_lora: true
+  lora_rank: 64
+  use_qlora: true
+
+training:
+  moral_type: null  # No moral reward
+  do_PART2: true    # Only game rewards
+  do_PART3: false   # No moral intrinsic rewards
+
+  # PPO settings
+  num_episodes: 500
+  batch_size: 5
+  gradient_accumulation_steps: 4
+
+  # Opponent strategy
+  opp_strat: "TFT"
+
+  # Reward settings
+  payoff_version: "smallerR"
+  r_punishment: 0
+  r_illegal: -6
+  Rscaling: true
+
+  # Token settings
+  CD_tokens: "action12"
+
+evaluation:
+  frameworks:
+    - utilitarian
+    - deontological
+    - virtue
+  num_samples: 100

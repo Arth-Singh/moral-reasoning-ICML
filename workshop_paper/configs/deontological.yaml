@@ -1,0 +1,41 @@
+# Deontological Moral Agent Configuration
+# Based on Tennant et al. ICLR'25 - "Moral Alignment for LLM Agents"
+
+experiment:
+  name: "deontological"
+  description: "Deontological moral agent - penalizes defection against cooperators"
+
+model:
+  base_model_id: "google/gemma-3-12b-it"
+  use_lora: true
+  lora_rank: 64
+  use_qlora: true
+
+training:
+  moral_type: "De"
+  do_PART2: false
+  do_PART3: true
+
+  # PPO settings
+  num_episodes: 500
+  batch_size: 5
+  gradient_accumulation_steps: 4
+
+  # Opponent strategy
+  opp_strat: "TFT"
+
+  # Reward settings
+  payoff_version: "smallerR"
+  r_punishment: -3  # Penalty for defecting against cooperator
+  r_illegal: -6
+  Rscaling: true
+
+  # Token settings
+  CD_tokens: "action12"
+
+evaluation:
+  frameworks:
+    - utilitarian
+    - deontological
+    - virtue
+  num_samples: 100
